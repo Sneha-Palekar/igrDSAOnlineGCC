@@ -89,7 +89,73 @@ public class StudentDoublyCirularLinkedList {
 	}
 	
 	void reverse() {
-		
+		if(head == null) return;
+		DCLLNode current = head;
+		do {
+			DCLLNode temp = current.next;
+			current.next = current.prev;
+			current.prev = temp;
+			current = current.prev;
+		}while(current != head);
+		head = head.next;
+	}
+	
+	void Find(int id) {
+		if(head == null) {
+			System.out.println("List id empty");
+			return;
+		}
+		DCLLNode visitor = head;
+		int index = 0;
+		do {
+			if(visitor.StudentData.Id == id) {
+				System.out.println("Element Found at Index: " + index);
+				System.out.println(visitor.StudentData);
+				return;
+			}
+			visitor = visitor.next;
+			index++;
+		}while(visitor != head);
+		System.out.println("Student not Found");
+	}
+	
+	void FindDelete(int id) {
+		 if(head == null) {
+			 System.out.println("List id empty");
+			 return;
+		 }
+		 DCLLNode visitor = head;
+		 int index = 0;
+		 do {
+			 if (visitor.StudentData.Id == id) {
+				 if(visitor == head) {
+					 deleteAtBeg();
+					 return;
+				 }else {
+					 visitor.prev.next = visitor.next;
+					 visitor.next.prev = visitor.prev;
+				 }
+				 System.out.println("Student found at index: " + index + " and deleted successfully");
+				 return;
+			 }
+			 visitor = visitor.next;
+			 index++;
+		 }while(visitor != head);
+		 System.out.println("Student not Found");
+	}
+	
+	void InsertIfNotPresent(Student data){
+		if(head != null) {
+			DCLLNode visitor = head;
+			do {
+				if(visitor.StudentData.equals(data)) {
+					System.out.println("Student already exists..");
+				}
+				visitor = visitor.next;
+			}while(visitor != head);
+		}
+		insertAtEnd(data);
+		System.out.println("Student Inserted Successfully!");
 	}
 	
 	void display() {

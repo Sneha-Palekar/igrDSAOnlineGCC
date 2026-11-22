@@ -26,7 +26,6 @@ public class DLLTest {
             System.out.println("9. Find and Delete");
             System.out.println("10. Insert If Not Present");
             System.out.println("11. Display List");
-            System.out.println("12. Display Reverse");
             System.out.println("0. Exit");
 
             System.out.print("Enter your choice: ");
@@ -89,10 +88,6 @@ public class DLLTest {
 
                 case 11:
                     list.displayList();
-                    break;
-
-                case 12:
-                    list.displayReverse();
                     break;
 
                 case 0:
