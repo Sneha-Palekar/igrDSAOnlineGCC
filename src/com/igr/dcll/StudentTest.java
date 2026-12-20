@@ -163,7 +163,6 @@ public class StudentTest {
                     System.out.println("Invalid Choice! Please Try Again.");
                 }
             }
-
         } while(choice != 12);
 
         sc.close();
